@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Som Ang Poav! 🧧</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fdf2f2;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #b30000;
+        }
+
+        .header {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        h1 { font-size: 2.5rem; margin-bottom: 5px; }
+        span { font-size: 1.2rem; font-weight: bold; }
+
+        #content-wrapper {
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+            width: 100%;
+        }
+
+        video, #qr-pic {
+            width: 350px;
+            max-width: 90%;
+            border: 5px solid #ffd700; /* Gold Border */
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        #qr-pic {
+            margin-top: 150px;
+            display: none; /* Hidden until Yes is clicked */
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            min-height: 150px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .btn-yes {
+            background-color: #4CAF50;
+            color: white;
+            box-shadow: 0 4px 0 #2e6b31;
+            z-index: 10;
+        }
+
+        .btn-no {
+            background-color: #f44336;
+            color: white;
+            box-shadow: 0 4px 0 #b32d24;
+        }
+
+        .btn-yes:active { transform: translateY(4px); box-shadow: none; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>🧧 Som Ang Poav 🧧</h1>
+        <span id="message">Please? Happy Chinese New Year!</span>
+    </div>
+
+    <div id="content-wrapper">
+        <video id="myVideo" controls autoplay muted loop>
+            <source src="chinese.MP4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+
+        <img src="photo_2026-02-15_14-17-15.jpg" id="qr-pic" alt="QR Code for Ang Poav">
+    </div>
+
+    <div class="btn-container">
+        <button class="btn-yes" id="yesBtn">Yes</button>
+        <button class="btn-no" id="noBtn">No</button>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const video = document.getElementById('myVideo');
+        const qrPic = document.getElementById('qr-pic');
+        const message = document.getElementById('message');
+
+        let yesSize = 18;
+        let paddingVertical = 15;
+        let paddingHorizontal = 30;
+
+        // 1. When "No" is clicked, make "Yes" bigger
+        noBtn.addEventListener('click', () => {
+            yesSize += 20; 
+            paddingVertical += 10;
+            paddingHorizontal += 20;
+
+            yesBtn.style.fontSize = yesSize + "px";
+            yesBtn.style.padding = `${paddingVertical}px ${paddingHorizontal}px`;
+            
+            const phrases = ["Are you sure?", "Think again!", "Don't be mean!", "Plssssss", "Wrong choice!"];
+            noBtn.innerText = phrases[Math.floor(Math.random() * phrases.length)];
+        });
+
+        // 2. When "Yes" is clicked
+        yesBtn.addEventListener('click', () => {
+            // STOP THE VIDEO FIRST
+            video.pause();
+            video.currentTime = 0; 
+            
+            // HIDE VIDEO AND SHOW QR
+            video.style.display = 'none'; 
+            qrPic.style.display = 'block'; 
+            
+            // UPDATE HEADER TEXT
+            message.innerHTML = "THANK YOU! <br> Scan to send Ang Poav! 🧧✨";
+            
+            // HIDE BUTTONS
+            document.querySelector('.btn-container').style.display = 'none'; 
+        });
+    </script>
+</body>
+</html>
